@@ -196,7 +196,11 @@ theorem bounded_dominates_perpetual
   unfold welfarePerpetual welfareBounded
   have hSub : ((S - dPerm : Nat) : Int) = (S : Int) - (dPerm : Int) := by
     omega
-  rw [Int.ofNat_mul, hSub]
+  rw [Int.natCast_mul, hSub, Int.mul_sub]
+  have hL : (V : Int) * ((S : Int) - (dLease : Int)) = (V : Int) * (S : Int) - (V : Int) * (dLease : Int) :=
+    Int.mul_sub (V : Int) (S : Int) (dLease : Int)
+  have hD : (V : Int) * ((dPerm : Int) - (dLease : Int)) = (V : Int) * (dPerm : Int) - (V : Int) * (dLease : Int) :=
+    Int.mul_sub (V : Int) (dPerm : Int) (dLease : Int)
   omega
 
 /-! ## 4. Asymmetric Nash Bargaining Payoff Bounds (Scaled Basis Points) -/
@@ -246,10 +250,22 @@ theorem nashPayoffs_feasible
     (hScale : 0 < scale) :
     nashPayoff1 W d1 d2 alpha scale + nashPayoff2 W d1 d2 alpha scale ≤ W := by
   unfold nashPayoff1 nashPayoff2
-  set S := W - d1 - d2
+  let S := W - d1 - d2
   have h1 : (alpha * S) / scale + ((scale - alpha) * S) / scale ≤
       (alpha * S + (scale - alpha) * S) / scale := by
-    omega
+    have hq1 : scale * ((alpha * S) / scale) ≤ alpha * S := by
+      have := Int.mul_ediv_add_emod (alpha * S) scale
+      have hm : 0 ≤ (alpha * S) % scale := Int.emod_nonneg _ (Int.ne_of_gt hScale)
+      omega
+    have hq2 : scale * (((scale - alpha) * S) / scale) ≤ (scale - alpha) * S := by
+      have := Int.mul_ediv_add_emod ((scale - alpha) * S) scale
+      have hm : 0 ≤ ((scale - alpha) * S) % scale := Int.emod_nonneg _ (Int.ne_of_gt hScale)
+      omega
+    have hsum_mul : scale * ((alpha * S) / scale + ((scale - alpha) * S) / scale) ≤
+        alpha * S + (scale - alpha) * S := by
+      rw [Int.mul_add]
+      omega
+    exact (Int.le_ediv_iff_mul_le hScale).mpr (by rw [Int.mul_comm]; exact hsum_mul)
   have h2 : alpha * S + (scale - alpha) * S = scale * S := by
     have := Int.add_mul alpha (scale - alpha) S
     have hsum : alpha + (scale - alpha) = scale := by omega
@@ -258,6 +274,7 @@ theorem nashPayoffs_feasible
   rw [h2] at h1
   have h3 : (scale * S) / scale = S := Int.mul_ediv_cancel_left S (Int.ne_of_gt hScale)
   rw [h3] at h1
+  dsimp only [S] at h1
   omega
 
 /-- Theorem 12 (Harberger Self-Assessed Tax Holding Condition):
