@@ -1,7 +1,7 @@
 # Extraterrestrial Cadastral Science & Property-Rights Governance
 
 **Working Paper, 4D ISO 19152 (LADM) Extension, Game-Theoretic Model, and Lean 4 Formalization**  
-Author: **Hyeon-Geun Oh (오현근)**, Cheongju University, Daejeon, Republic of Korea  
+Author: **Hyeon-Geun Oh (오현근)**, Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea · ORCID: [https://orcid.org/0009-0007-6327-2520](https://orcid.org/0009-0007-6327-2520)  
 Companion Repository: [`ohhyeongeun/post-labor-asi-political-economy`](https://github.com/ohhyeongeun/post-labor-asi-political-economy)
 
 ---
@@ -89,3 +89,8 @@ lake env lean Formalization/ExtraterrestrialCadastre.lean
 - **Paper text, bibliography, & documentation:** CC BY 4.0
 
 See [`LICENSE`](LICENSE) for details.
+
+
+## AI-Assistance Disclosure
+
+Portions of literature verification, drafting, LaTeX formatting, Lean 4 encoding, and Python verification scripts received AI research assistance; the human author remains fully responsible for all claims, citations, proofs, and interpretations. Note that local Lean 4 (`lake`) compilation is pending verification outside the authoring environment.
