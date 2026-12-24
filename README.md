@@ -29,7 +29,7 @@ extraterrestrial-cadastre-property-rights/
 │   └── ExtraterrestrialCadastre.lean   # Lean 4 core formalization (12 theorems)
 ├── paper/
 │   ├── paper.tex                       # Full LaTeX working paper manuscript
-│   └── references.bib                  # 25 verified BibTeX citations (DOIs/URLs)
+│   └── references.bib                  # 26 verified BibTeX citations (DOIs/URLs)
 ├── simulations/
 │   ├── verify_model.py                 # Numerical checks, pytest suite & figure generator
 │   └── figures/                        # Output directory (PNGs reproducible locally)
@@ -45,8 +45,8 @@ extraterrestrial-cadastre-property-rights/
 
 ## Verification & Build Status
 
-- **Python & pytest (`simulations/verify_model.py`):** 7/7 assertions passing; generates 3 publication-style figures locally under `simulations/figures/`. *(Binary PNG/PDF outputs are `.gitignore`d and reproducible via the script below.)*
-- **LaTeX (`paper/paper.tex`):** Compiles cleanly with `pdflatex` + `bibtex` (25 verified citations).
+- **Python & pytest (`simulations/verify_model.py`):** 8/8 assertions passing; generates 3 publication-style figures locally under `simulations/figures/`. *(Binary PNG/PDF outputs are `.gitignore`d and reproducible via the script below.)*
+- **LaTeX (`paper/paper.tex`):** Compiles cleanly with `pdflatex` + `bibtex` (26 verified citations).
 - **Lean 4 (`Formalization/ExtraterrestrialCadastre.lean`):** Self-contained Lean 4 core syntax (zero Mathlib dependency). Note: `lean` / `lake` is **not installed** in the authoring VM, so local kernel compilation has not yet been executed here. Run `lake env lean Formalization/ExtraterrestrialCadastre.lean` locally with Lean 4.x to verify.
 
 ---

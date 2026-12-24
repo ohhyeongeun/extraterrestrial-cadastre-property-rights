@@ -27,6 +27,23 @@ inductive ReferenceFrame where
   | earthGEO            -- Earth-centered geostationary orbital slot (GEO)
   deriving DecidableEq, Repr
 
+/-- Physical region described by a reference frame. -/
+inductive SpatialDomain where
+  | moon
+  | mars
+  | earthLEO
+  | earthGEO
+  deriving DecidableEq, Repr
+
+/-- The two lunar frames describe the same body; ME and PA coordinates of one point
+    differ by up to roughly 1 km on the surface. -/
+def ReferenceFrame.domain : ReferenceFrame → SpatialDomain
+  | .lunarMeanEarth     => .moon
+  | .lunarPrincipalAxis => .moon
+  | .marsIAU2015        => .mars
+  | .earthLEO           => .earthLEO
+  | .earthGEO           => .earthGEO
+
 /-- An axis-aligned 3D cadastral bounding box in integer-scaled frame units
     (e.g., millimeters or milli-degrees), avoiding floating-point ambiguity. -/
 structure Box3D where
@@ -56,19 +73,23 @@ def disjoint1D (a1 a2 b1 b2 : Int) : Prop :=
 def temporalDisjoint (i j : TimeInterval) : Prop :=
   i.tEnd ≤ j.tStart ∨ j.tEnd ≤ i.tStart
 
-/-- Two 3D boxes are spatially separated along at least one coordinate axis. -/
+/-- Certified separation of two 3D boxes: they lie in different physical domains, or
+    they share one frame and are disjoint along at least one axis. Boxes on the same body
+    in different frames are not certified until transformed to a common frame. -/
 def spatiallySeparated (a b : Box3D) : Prop :=
-  a.frame ≠ b.frame ∨
-  disjoint1D a.xMin a.xMax b.xMin b.xMax ∨
-  disjoint1D a.yMin a.yMax b.yMin b.yMax ∨
-  disjoint1D a.zMin a.zMax b.zMin b.zMax
+  a.frame.domain ≠ b.frame.domain ∨
+  (a.frame = b.frame ∧
+    (disjoint1D a.xMin a.xMax b.xMin b.xMax ∨
+     disjoint1D a.yMin a.yMax b.yMin b.yMax ∨
+     disjoint1D a.zMin a.zMax b.zMin b.zMax))
 
 /-- Safety-zone buffered separation along the x, y, or z axis by buffer delta ≥ 0. -/
 def safetySeparated (delta : Int) (a b : Box3D) : Prop :=
-  a.frame ≠ b.frame ∨
-  (a.xMax + delta ≤ b.xMin ∨ b.xMax + delta ≤ a.xMin) ∨
-  (a.yMax + delta ≤ b.yMin ∨ b.yMax + delta ≤ a.yMin) ∨
-  (a.zMax + delta ≤ b.zMin ∨ b.zMax + delta ≤ a.zMin)
+  a.frame.domain ≠ b.frame.domain ∨
+  (a.frame = b.frame ∧
+    ((a.xMax + delta ≤ b.xMin ∨ b.xMax + delta ≤ a.xMin) ∨
+     (a.yMax + delta ≤ b.yMin ∨ b.yMax + delta ≤ a.yMin) ∨
+     (a.zMax + delta ≤ b.zMin ∨ b.zMax + delta ≤ a.zMin)))
 
 /-- Theorem 1: Safety-zone separation with non-negative buffer delta implies
     strict spatial separation of the underlying 3D cadastral parcels. -/
@@ -76,10 +97,10 @@ theorem safetySeparated_implies_spatiallySeparated
     (delta : Int) (hDelta : 0 ≤ delta) (a b : Box3D)
     (h : safetySeparated delta a b) : spatiallySeparated a b := by
   cases h with
-  | inl hFrame => exact Or.inl hFrame
-  | inr hAxes =>
-    apply Or.inr
-    cases hAxes with
+  | inl hDomain => exact Or.inl hDomain
+  | inr hSame =>
+    refine Or.inr ⟨hSame.1, ?_⟩
+    cases hSame.2 with
     | inl hx =>
       apply Or.inl
       cases hx with
@@ -110,10 +131,10 @@ theorem disjoint1D_symm {a1 a2 b1 b2 : Int} (h : disjoint1D a1 a2 b1 b2) :
 theorem spatiallySeparated_symm {a b : Box3D} (h : spatiallySeparated a b) :
     spatiallySeparated b a := by
   cases h with
-  | inl hFrame => exact Or.inl (Ne.symm hFrame)
-  | inr hAxes =>
-    apply Or.inr
-    cases hAxes with
+  | inl hDomain => exact Or.inl (Ne.symm hDomain)
+  | inr hSame =>
+    refine Or.inr ⟨hSame.1.symm, ?_⟩
+    cases hSame.2 with
     | inl hx => exact Or.inl (disjoint1D_symm hx)
     | inr hyz =>
       apply Or.inr
@@ -138,7 +159,8 @@ structure UsufructLease where
   period   : TimeInterval
   isPerpetualDeFacto : Bool := false
 
-/-- Two leases conflict iff they are neither spatially separated nor temporally disjoint. -/
+/-- Two leases conflict iff they are neither certified as spatially separated nor
+    temporally disjoint. Leases in untransformed lunar ME and PA frames count as conflicts. -/
 def leasesConflict (l1 l2 : UsufructLease) : Prop :=
   ¬ spatiallySeparated l1.box l2.box ∧ ¬ temporalDisjoint l1.period l2.period
 

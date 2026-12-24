@@ -75,6 +75,8 @@ Because coordinates across solar-system bodies are defined in distinct rotating 
 \end{equation}
 where $f \in \{\text{Lunar-ME}, \text{Lunar-PA}, \text{Mars-IAU2015}, \text{Earth-LEO}, \text{Earth-GEO}\}$. Including $z$ accommodates both vertical regolith excavation volumes beneath lunar PSRs ($z_{\min} < 0$) and orbital altitude shells above Earth or the Moon ($z_{\min} > 0$). Using half-open temporal intervals $[t_{\mathrm{start}}, t_{\mathrm{end}})$ guarantees clean sequential handoff upon lease expiry without instantaneous boundary conflict.
 
+A frame tag alone does not establish separation. Lunar-ME and Lunar-PA describe the same body, and the two sets of coordinates for one surface point differ by roughly 860\,m \citep{fienga2024}, which is comparable to the size of a landing site or safety zone. LADM-ET therefore certifies two spatial units as separate only if they lie in different physical domains (Moon, Mars, LEO band, GEO band), or if they share one frame and are disjoint along at least one axis. Two units on the same body in different frames are reported as unresolved, and treated as a potential conflict, until both are transformed to a common frame.
+
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.86\textwidth]{../simulations/figures/fig1_lunar_south_pole_zones.png}
@@ -188,7 +190,7 @@ Theorem & Lean~4 Identifier & Statement \\
 
 \subsection{Python Verification and Simulation Status}
 
-The companion script \texttt{simulations/verify\_model.py} mirrors the Lean~4 definitions and runs 7 automated \texttt{pytest} assertions covering safety-zone separation, cross-frame separation, sequential lease compatibility, asymmetric Nash bargaining bounds and efficiency, the bounded-lease welfare threshold, high-congestion regime ordering, and Harberger overvaluation deterrence. Executing \texttt{pytest -v simulations/verify\_model.py} passes all 7 assertions and reproduces Figures~\ref{fig:lunar-zones}--\ref{fig:welfare}.
+The companion script \texttt{simulations/verify\_model.py} mirrors the Lean~4 definitions and runs 8 automated \texttt{pytest} assertions covering safety-zone separation, cross-frame separation, the lunar ME/PA same-body case, sequential lease compatibility, asymmetric Nash bargaining bounds and efficiency, the bounded-lease welfare threshold, high-congestion regime ordering, and Harberger overvaluation deterrence. Executing \texttt{pytest -v simulations/verify\_model.py} passes all 8 assertions and reproduces Figures~\ref{fig:lunar-zones}--\ref{fig:welfare}.
 
 \section{Conclusion and Policy Implications}
 
