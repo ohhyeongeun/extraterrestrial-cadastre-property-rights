@@ -5,6 +5,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{graphicx}
 \usepackage{natbib}
 \usepackage{hyperref}
@@ -33,6 +34,7 @@ A 4D LADM Extension, Game-Theoretic Bargaining Model, and Lean~4 Formalization}}
 
 \date{December 2026 \\ \small Working Paper (v1.0) --- Companion to \cite{oh2026postlabor}}
 
+\setlength{\emergencystretch}{3em}
 \begin{document}
 
 \maketitle
@@ -92,7 +94,8 @@ International space law creates an institutional gap between formal prohibition 
 \centering
 \caption{Comparison of Major Space Law Instruments on Appropriation and Operational Rights.}
 \label{tab:legal-comparison}
-\begin{tabular}{@{}lp{3.4cm}p{4.3cm}p{3.4cm}@{}}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}l>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{4.2cm}@{}}
 \toprule
 Instrument & Year & Status on Resource Extraction & Cadastral Mechanism \\
 \midrule
@@ -163,25 +166,26 @@ Strategic overvaluation ($v_{\mathrm{priv}} < \tau p_{\mathrm{self}}$) produces 
 
 \subsection{Core Structural Theorems in Lean~4}
 
-To ensure that our cadastral rules and economic thresholds are internally consistent, we encode the core model in self-contained Lean~4 core syntax in \texttt{Formalization/ExtraterrestrialCadastre.lean} (using exact integer and natural-number arithmetic to avoid floating-point rounding ambiguities). Table~\ref{tab:lean-theorems} summarizes the 12 formalized theorems.
+To ensure that our cadastral rules and economic thresholds are internally consistent, we encode the core model in self-contained Lean~4 core syntax in \texttt{Formalization/\allowbreak ExtraterrestrialCadastre.lean} (using exact integer and natural-number arithmetic to avoid floating-point rounding ambiguities). Table~\ref{tab:lean-theorems} summarizes the 12 formalized theorems.
 
 \begin{table}[htbp]
 \centering
 \caption{Summary of Structural Lemmas and Economic Theorems in \texttt{ExtraterrestrialCadastre.lean}.}
 \label{tab:lean-theorems}
-\begin{tabular}{@{}lp{3.9cm}p{6.5cm}@{}}
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{8.2cm}@{}}
 \toprule
 Theorem & Lean~4 Identifier & Statement \\
 \midrule
-1 & \texttt{safetySeparated\_implies\_spatiallySeparated} & Non-negative safety buffer $\delta \ge 0$ guarantees strict 3D parcel separation. \\
-2--4 & \texttt{*\_symm} (3 lemmas) & Symmetry of 1D disjointness, 3D spatial separation, and temporal non-overlap. \\
-5 & \texttt{compatible\_not\_conflict} & 4D compatibility strictly prevents simultaneous spatial-temporal conflict. \\
-6 & \texttt{sequential\_renewal\_compatible} & Sequential renewal ($t_{\mathrm{end},1} \le t_{\mathrm{start},2}$) on the same 3D parcel is conflict-free. \\
-7 & \texttt{leasesCompatible\_symm} & Symmetry of the 4D lease compatibility relation. \\
-8 & \texttt{bounded\_dominates\_perpetual} & Bounded lease strictly dominates perpetual claim iff $C_{\mathrm{adm}} S < V(d_{\mathrm{perm}} - d_{\mathrm{lease}})$. \\
-9--10 & \texttt{nashPayoff\{1,2\}\_ge\_disagreement} & Individual rationality ($u_i \ge d_i$) for both early settler and latecomer. \\
-11 & \texttt{nashPayoffs\_feasible} & Feasibility ($u_1 + u_2 \le W$) under scaled integer floor division. \\
-12 & \texttt{harberger\_overvaluation\_discouraged} & Overvaluation ($v_{\mathrm{priv}} < \tau p_{\mathrm{self}}$) violates profitable holding condition. \\
+1 & \texttt{safetySeparated\_\allowbreak implies\_\allowbreak spatiallySeparated} & Non-negative safety buffer $\delta \ge 0$ guarantees strict 3D parcel separation. \\
+2--4 & \texttt{*\_\allowbreak symm} (3 lemmas) & Symmetry of 1D disjointness, 3D spatial separation, and temporal non-overlap. \\
+5 & \texttt{compatible\_\allowbreak not\_\allowbreak conflict} & 4D compatibility strictly prevents simultaneous spatial-temporal conflict. \\
+6 & \texttt{sequential\_\allowbreak renewal\_\allowbreak compatible} & Sequential renewal ($t_{\mathrm{end},1} \le t_{\mathrm{start},2}$) on the same 3D parcel is conflict-free. \\
+7 & \texttt{leasesCompatible\_\allowbreak symm} & Symmetry of the 4D lease compatibility relation. \\
+8 & \texttt{bounded\_\allowbreak dominates\_\allowbreak perpetual} & Bounded lease strictly dominates perpetual claim iff $C_{\mathrm{adm}} S < V(d_{\mathrm{perm}} - d_{\mathrm{lease}})$. \\
+9--10 & \texttt{nashPayoff\{1,2\}\_\allowbreak ge\_\allowbreak disagreement} & Individual rationality ($u_i \ge d_i$) for both early settler and latecomer. \\
+11 & \texttt{nashPayoffs\_\allowbreak feasible} & Feasibility ($u_1 + u_2 \le W$) under scaled integer floor division. \\
+12 & \texttt{harberger\_\allowbreak overvaluation\_\allowbreak discouraged} & Overvaluation ($v_{\mathrm{priv}} < \tau p_{\mathrm{self}}$) violates profitable holding condition. \\
 \bottomrule
 \end{tabular}
 \end{table}
