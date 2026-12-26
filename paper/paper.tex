@@ -5,7 +5,6 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
-\usepackage{array}
 \usepackage{graphicx}
 \usepackage{natbib}
 \usepackage{hyperref}
@@ -34,13 +33,14 @@ A 4D LADM Extension, Game-Theoretic Bargaining Model, and Lean~4 Formalization}}
 
 \date{December 2026 \\ \small Working Paper (v1.0) --- Companion to \cite{oh2026postlabor}}
 
+\usepackage{array}
 \setlength{\emergencystretch}{3em}
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-Rapidly expanding lunar polar exploration, autonomous robotic mining, and mega-constellation deployment in low Earth orbit (LEO) expose a structural contradiction in international space governance: the Outer Space Treaty of 1967 forbids national appropriation by claim of sovereignty, yet emerging national statutes and bilateral instruments create \emph{de facto} exclusive operational zones and resource extraction entitlements without a standardized, multi-dimensional cadastral registry. Extending our companion political-economy analysis of resource bargaining and property-rights persistence under advanced automation \citep{oh2026postlabor}, this working paper develops an integrated technical, legal, and economic architecture for \emph{extraterrestrial cadastral science}. First, we specify a four-dimensional extension of the ISO~19152 Land Administration Domain Model (LADM Edition~II) incorporating planetary and orbital reference frames (Lunar Mean Earth, Lunar Principal Axis, Mars IAU~2015, LEO shells, and GEO slots), subsurface regolith parcel topology, and temporal validity intervals for rotating frames and temporary safety zones. Second, we analyze the \emph{de jure} versus \emph{de facto} tension across the Outer Space Treaty, the Moon Agreement, the Artemis Accords, the U.S.~CSLCA, the Luxembourg Space Resources Act, and the Hague Building Blocks. Third, we formulate an asymmetric Nash bargaining and Tullock priority-claim racing model between early autonomous AI-robotic settlers and latecomer polities, comparing open-access commons, perpetual \emph{de facto} claims, bounded usufruct leases, and Harberger-taxed usufruct rights under rising congestion externalities. Fourth, we encode the core topological separation invariants, temporal lease non-overlap proofs, welfare thresholds, and bargaining bounds in Lean~4 (\texttt{Formalization/ExtraterrestrialCadastre.lean}) and validate them numerically in Python with \texttt{pytest} verification.
+Rapidly expanding lunar polar exploration, autonomous robotic mining, and mega-constellation deployment in low Earth orbit (LEO) expose a structural contradiction in international space governance: the Outer Space Treaty of 1967 forbids national appropriation by claim of sovereignty, yet emerging national statutes and bilateral instruments create \emph{de facto} exclusive operational zones and resource extraction entitlements without a standardized, multi-dimensional cadastral registry. Extending our companion political-economy analysis of resource bargaining and property-rights persistence under advanced automation \citep{oh2026postlabor}, this working paper develops an integrated technical, legal, and economic architecture for \emph{extraterrestrial cadastral science}. First, we specify a four-dimensional extension of the ISO~19152 Land Administration Domain Model (LADM Edition~II) incorporating planetary and orbital reference frames (Lunar Mean Earth, Lunar Principal Axis, Mars IAU~2015, LEO shells, and GEO slots), subsurface regolith parcel topology, and temporal validity intervals for rotating frames and temporary safety zones. Second, we analyze the \emph{de jure} versus \emph{de facto} tension across the Outer Space Treaty, the Moon Agreement, the Artemis Accords, the U.S.~CSLCA, the Luxembourg Space Resources Act, and the Hague Building Blocks. Third, we formulate an asymmetric Nash bargaining and Tullock priority-claim racing model between early autonomous AI-robotic settlers and latecomer polities, comparing open-access commons, perpetual \emph{de facto} claims, bounded usufruct leases, and Harberger-taxed usufruct rights under rising congestion externalities. Fourth, we encode the core topological separation invariants, temporal lease non-overlap proofs, welfare thresholds, and bargaining bounds in Lean~4 (\texttt{Formalization/\allowbreak{}Extraterrestrial\allowbreak{}Cadastre.\allowbreak{}lean}) and validate them numerically in Python with \texttt{pytest} verification.
 \end{abstract}
 
 \noindent\textbf{Keywords:} Extraterrestrial cadastre; ISO~19152 LADM; Outer Space Treaty; Artemis Accords; safety zones; Harberger tax; asymmetric Nash bargaining; rent dissipation; Lean~4 formalization.
@@ -51,14 +51,14 @@ Terrestrial cadastral science rests on three assumptions that fail beyond Earth:
 
 At the same time, economic scarcity is concentrating sharply in narrow physical niches. Near the lunar South Pole, only a few elevated crater rims—such as the rim of Shackleton Crater—receive near-continuous solar illumination adjacent to permanently shadowed regions (PSRs) harboring water-ice deposits \citep{mazarico2011}. In Earth orbit, high-demand LEO shells and geostationary orbital slots face escalating collision risk and congestion externalities analogous to a tragedy of the commons \citep{hardin1968,rao2020}.
 
-This paper bridges cadastral engineering, international space law, and formal political economy. It directly extends \citet{oh2026postlabor}, which studies how asymmetric bargaining power, property-rights persistence versus erosion, and capital obsolescence govern distribution between early autonomous capital owners and latecomers. Off-Earth, autonomous AI-robotic landers and in-situ resource utilization (ISRU) rigs act as the archetype of an early capital-intensive entrant: they can occupy illuminated rims and extract volatiles years before latecomer states or human settlements arrive. Without a formally verified, time-bounded extraterrestrial cadastre, early safety zones harden into perpetual \emph{de facto} enclosures, inducing wasteful priority-claim racing \citep{tullock1967,barzel1989} and persistent distributional lock-in.
+This paper bridges cadastral engineering, international space law, and formal political economy. It directly extends \citet{oh2026postlabor}, which studies how asymmetric bargaining power, property-rights persistence versus erosion, and capital obsolescence govern distribution between early autonomous capital owners and latecomers. Off-Earth, autonomous AI-robotic landers and in-situ resource utilization (ISRU) rigs act as the archetype of an early capital-intensive entrant: they can occupy illuminated rims and extract volatiles years before latecomer states or human settlements arrive. Without a time-bounded extraterrestrial cadastre, early safety zones harden into perpetual \emph{de facto} enclosures, inducing wasteful priority-claim racing \citep{tullock1967,barzel1989} and persistent distributional lock-in.
 
 Our contributions are fourfold:
 \begin{enumerate}
     \item A formal 4D extraterrestrial cadastral schema extending ISO~19152 (LADM) \citep{iso19152_2012,iso19152_1_2024,iso19152_3_2024,lemmen2015} across planetary surface, subsurface regolith, and orbital-slot domains.
     \item A comparative legal-economic synthesis reconciling Article~II non-appropriation with Article~VI continuing supervision, domestic extraction laws \citep{cslca2015,luxembourg2017}, and temporary safety zones \citep{artemis2020,hague2019}.
     \item A game-theoretic model contrasting open access, perpetual \emph{de facto} claims, bounded usufruct leases, and Harberger-taxed usufruct rights \citep{harberger1965,posner2018} under asymmetric Nash bargaining \citep{nash1950,binmore1986}.
-    \item Machine-checkable structural lemmas in Lean~4 paired with a reproducible Python verification and plotting suite (\texttt{simulations/verify\_model.py}).
+    \item Machine-checkable structural lemmas in Lean~4 paired with a reproducible Python verification and plotting suite (\texttt{simulations/\allowbreak{}verify\_\allowbreak{}model.\allowbreak{}py}).
 \end{enumerate}
 
 \section{4D Planetary and Orbital Cadastre Architecture}
@@ -82,7 +82,7 @@ A frame tag alone does not establish separation. Lunar-ME and Lunar-PA describe 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.86\textwidth]{../simulations/figures/fig1_lunar_south_pole_zones.png}
-    \caption{Schematic lunar South Pole cadastral topology in the Lunar Mean Earth (ME) frame, illustrating a permanently shadowed region (PSR), high-illumination rim ridge, two 3D usufruct parcels, and their non-overlapping safety-zone buffers ($\Delta \geq \delta$).}
+    \caption{Schematic lunar South Pole cadastral topology in the Lunar Mean Earth (ME) frame, illustrating a permanently shadowed region (PSR), high-illumination rim ridge, two 3D usufruct parcels, and their non-overlapping safety-zone buffers ($\Delta \geq \delta$). Source: author's schematic, not to scale.}
     \label{fig:lunar-zones}
 \end{figure}
 
@@ -92,10 +92,10 @@ International space law creates an institutional gap between formal prohibition 
 
 \begin{table}[htbp]
 \centering
-\caption{Comparison of Major Space Law Instruments on Appropriation and Operational Rights.}
+\caption{Comparison of Major Space Law Instruments on Appropriation and Operational Rights. Source: compiled by the author from the instruments cited in this section.}
 \label{tab:legal-comparison}
 \small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}l>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{4.2cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}p{1cm}>{\raggedright\arraybackslash}p{5cm}>{\raggedright\arraybackslash}p{4.8cm}@{}}
 \toprule
 Instrument & Year & Status on Resource Extraction & Cadastral Mechanism \\
 \midrule
@@ -141,7 +141,7 @@ Hence bounded usufruct leases strictly dominate perpetual claims whenever saved 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.95\textwidth]{../simulations/figures/fig2_bargaining_dissipation.png}
-    \caption{(A) Asymmetric Nash bargaining surplus shares between early autonomous AI-robotic settlers ($d_1=0.30$) and latecomer polities ($d_2=0.10$) as a function of bargaining weight $\alpha$. (B) Tullock priority-claim rent dissipation under perpetual \emph{de facto} claims versus bounded usufruct leases incorporating administrative cost $C_{\mathrm{adm}}$.}
+    \caption{(A) Asymmetric Nash bargaining surplus shares between early autonomous AI-robotic settlers ($d_1=0.30$) and latecomer polities ($d_2=0.10$) as a function of bargaining weight $\alpha$. (B) Tullock priority-claim rent dissipation under perpetual \emph{de facto} claims versus bounded usufruct leases incorporating administrative cost $C_{\mathrm{adm}}$. Source: author's simulation.}
     \label{fig:bargaining}
 \end{figure}
 
@@ -158,7 +158,7 @@ Strategic overvaluation ($v_{\mathrm{priv}} < \tau p_{\mathrm{self}}$) produces 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.84\textwidth]{../simulations/figures/fig3_harberger_welfare.png}
-    \caption{Normalized net social welfare ($W/V$) across four extraterrestrial property-rights regimes as the number of competing operators $n$ increases under rising congestion externalities.}
+    \caption{Normalized net social welfare ($W/V$) across four extraterrestrial property-rights regimes as the number of competing operators $n$ increases under rising congestion externalities. Source: author's simulation.}
     \label{fig:welfare}
 \end{figure}
 
@@ -166,42 +166,53 @@ Strategic overvaluation ($v_{\mathrm{priv}} < \tau p_{\mathrm{self}}$) produces 
 
 \subsection{Core Structural Theorems in Lean~4}
 
-To ensure that our cadastral rules and economic thresholds are internally consistent, we encode the core model in self-contained Lean~4 core syntax in \texttt{Formalization/\allowbreak ExtraterrestrialCadastre.lean} (using exact integer and natural-number arithmetic to avoid floating-point rounding ambiguities). Table~\ref{tab:lean-theorems} summarizes the 12 formalized theorems.
+To ensure that our cadastral rules and economic thresholds are internally consistent, we encode the core model in self-contained Lean~4 core syntax in \texttt{Formalization/\allowbreak{}Extraterrestrial\allowbreak{}Cadastre.\allowbreak{}lean} (using exact integer and natural-number arithmetic to avoid floating-point rounding ambiguities). Table~\ref{tab:lean-theorems} summarizes the 12 formalized theorems.
 
 \begin{table}[htbp]
 \centering
-\caption{Summary of Structural Lemmas and Economic Theorems in \texttt{ExtraterrestrialCadastre.lean}.}
+\caption{Summary of Structural Lemmas and Economic Theorems in \texttt{Extraterrestrial\allowbreak{}Cadastre.\allowbreak{}lean}. Source: author's formalization.}
 \label{tab:lean-theorems}
 \small
-\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{8.2cm}@{}}
+\begin{tabular}{@{}lp{5cm}p{8.6cm}@{}}
 \toprule
 Theorem & Lean~4 Identifier & Statement \\
 \midrule
-1 & \texttt{safetySeparated\_\allowbreak implies\_\allowbreak spatiallySeparated} & Non-negative safety buffer $\delta \ge 0$ guarantees strict 3D parcel separation. \\
-2--4 & \texttt{*\_\allowbreak symm} (3 lemmas) & Symmetry of 1D disjointness, 3D spatial separation, and temporal non-overlap. \\
-5 & \texttt{compatible\_\allowbreak not\_\allowbreak conflict} & 4D compatibility strictly prevents simultaneous spatial-temporal conflict. \\
-6 & \texttt{sequential\_\allowbreak renewal\_\allowbreak compatible} & Sequential renewal ($t_{\mathrm{end},1} \le t_{\mathrm{start},2}$) on the same 3D parcel is conflict-free. \\
-7 & \texttt{leasesCompatible\_\allowbreak symm} & Symmetry of the 4D lease compatibility relation. \\
-8 & \texttt{bounded\_\allowbreak dominates\_\allowbreak perpetual} & Bounded lease strictly dominates perpetual claim iff $C_{\mathrm{adm}} S < V(d_{\mathrm{perm}} - d_{\mathrm{lease}})$. \\
-9--10 & \texttt{nashPayoff\{1,2\}\_\allowbreak ge\_\allowbreak disagreement} & Individual rationality ($u_i \ge d_i$) for both early settler and latecomer. \\
-11 & \texttt{nashPayoffs\_\allowbreak feasible} & Feasibility ($u_1 + u_2 \le W$) under scaled integer floor division. \\
-12 & \texttt{harberger\_\allowbreak overvaluation\_\allowbreak discouraged} & Overvaluation ($v_{\mathrm{priv}} < \tau p_{\mathrm{self}}$) violates profitable holding condition. \\
+1 & \texttt{safety\allowbreak{}Separated\_\allowbreak{}implies\_\allowbreak{}spatially\allowbreak{}Separated} & Non-negative safety buffer $\delta \ge 0$ guarantees strict 3D parcel separation. \\
+2--4 & \texttt{*\_\allowbreak{}symm} (3 lemmas) & Symmetry of 1D disjointness, 3D spatial separation, and temporal non-overlap. \\
+5 & \texttt{compatible\_\allowbreak{}not\_\allowbreak{}conflict} & 4D compatibility strictly prevents simultaneous spatial-temporal conflict. \\
+6 & \texttt{sequential\_\allowbreak{}renewal\_\allowbreak{}compatible} & Sequential renewal ($t_{\mathrm{end},1} \le t_{\mathrm{start},2}$) on the same 3D parcel is conflict-free. \\
+7 & \texttt{leases\allowbreak{}Compatible\_\allowbreak{}symm} & Symmetry of the 4D lease compatibility relation. \\
+8 & \texttt{bounded\_\allowbreak{}dominates\_\allowbreak{}perpetual} & Bounded lease strictly dominates perpetual claim iff $C_{\mathrm{adm}} S < V(d_{\mathrm{perm}} - d_{\mathrm{lease}})$. \\
+9--10 & \texttt{nashPayoff\{1,2\}\_ge\_disagreement} & Individual rationality ($u_i \ge d_i$) for both early settler and latecomer. \\
+11 & \texttt{nash\allowbreak{}Payoffs\_\allowbreak{}feasible} & Feasibility ($u_1 + u_2 \le W$) under scaled integer floor division. \\
+12 & \texttt{harberger\_\allowbreak{}overvaluation\_\allowbreak{}discouraged} & Overvaluation ($v_{\mathrm{priv}} < \tau p_{\mathrm{self}}$) violates profitable holding condition. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Verification Note.} The authoring environment does not have \texttt{lean} or \texttt{lake} installed locally; therefore, \texttt{ExtraterrestrialCadastre.lean} is provided for local compilation via Lean~4.x (\texttt{lake env lean Formalization/ExtraterrestrialCadastre.lean}) without claiming local kernel verification in this environment.
+\paragraph{Verification Note.} \texttt{Extraterrestrial\allowbreak{}Cadastre.\allowbreak{}lean} was compiled with Lean~4.37.1 on 26 December 2026 and finished with exit code 0. It contains no \texttt{sorry} and no added axiom. The check covers the 12 statements in Table~\ref{tab:lean-theorems} and says nothing about whether their assumptions hold.
 
 \subsection{Python Verification and Simulation Status}
 
-The companion script \texttt{simulations/verify\_model.py} mirrors the Lean~4 definitions and runs 8 automated \texttt{pytest} assertions covering safety-zone separation, cross-frame separation, the lunar ME/PA same-body case, sequential lease compatibility, asymmetric Nash bargaining bounds and efficiency, the bounded-lease welfare threshold, high-congestion regime ordering, and Harberger overvaluation deterrence. Executing \texttt{pytest -v simulations/verify\_model.py} passes all 8 assertions and reproduces Figures~\ref{fig:lunar-zones}--\ref{fig:welfare}.
+The companion script \texttt{simulations/\allowbreak{}verify\_\allowbreak{}model.\allowbreak{}py} mirrors the Lean~4 definitions and runs 8 automated \texttt{pytest} assertions covering safety-zone separation, cross-frame separation, the lunar ME/PA same-body case, sequential lease compatibility, asymmetric Nash bargaining bounds and efficiency, the bounded-lease welfare threshold, high-congestion regime ordering, and Harberger overvaluation deterrence. Executing \texttt{pytest -v simulations/\allowbreak{}verify\_\allowbreak{}model.\allowbreak{}py} passes all 8 assertions and reproduces Figures~\ref{fig:lunar-zones}--\ref{fig:welfare}.
+
+\section{Limitations}
+The result that bounded leases outperform perpetual claims follows from the assumption that leases dissipate less rent ($d_{\mathrm{lease}} < d_{\mathrm{perm}}$). The model shows when that saving covers the cost of administration; it does not show that the saving exists.
+
+The bargaining weights, outside options, dissipation rates and congestion parameter ($k=0.16$) are illustrative. No operator data were used to estimate them.
+
+The 4D LADM extension is a schema on paper. It has not been implemented in a spatial database or tested with lunar or orbital data.
+
+The reading of treaties and national statutes is an academic comparison and not a legal opinion.
 
 \section{Conclusion and Policy Implications}
 
-Extraterrestrial property-rights governance need not choose between unregulated open-access tragedy and sovereign territorial appropriation. A standardized, 4D ISO~19152-ET cadastre anchored to IAU~2015 reference frames transforms the ambiguous ``safety zone'' of contemporary space diplomacy into a transparent, time-bounded, machine-verifiable usufruct instrument. Pairing finite lease terms with modest Harberger-style self-assessed fees directly mitigates first-mover lock-in by autonomous AI-robotic capital, curtails priority-claim rent dissipation, and generates dedicated revenue for debris remediation and latecomer access. Future work should integrate high-resolution lunar digital elevation models (LOLA/LRO) into an operational PostGIS/4D-LADM prototype and extend the Lean~4 formalization to orbital conjunction-probability bounds with Mathlib real analysis.
+Extraterrestrial property-rights governance need not choose between unregulated open-access tragedy and sovereign territorial appropriation. A standardized, 4D ISO~19152-ET cadastre anchored to IAU~2015 reference frames could turn the ambiguous ``safety zone'' of contemporary space diplomacy into a transparent, time-bounded, machine-verifiable usufruct instrument. Pairing finite lease terms with modest Harberger-style self-assessed fees would, under the assumptions of the model, limit first-mover lock-in by autonomous AI-robotic capital, reduce priority-claim rent dissipation, and raise dedicated revenue for debris remediation and latecomer access. Future work should integrate high-resolution lunar digital elevation models (LOLA/LRO) into an operational PostGIS/4D-LADM prototype and extend the Lean~4 formalization to orbital conjunction-probability bounds with Mathlib real analysis.
 
 \section*{AI-Assistance Disclosure and Licensing}
-Portions of literature verification, drafting, LaTeX formatting, Lean~4 encoding, and Python verification scripts received AI research assistance; the human author remains fully responsible for all claims, citations, proofs, and interpretations. Note that local Lean~4 (\texttt{lake}) compilation is pending verification outside the authoring environment. Code, Lean~4 formalizations, and simulation scripts are licensed under the MIT License; paper text and figures are licensed under Creative Commons Attribution~4.0 International (CC~BY~4.0).
+Portions of literature verification, drafting, LaTeX formatting, Lean~4 encoding, and Python verification scripts received AI research assistance; the human author remains fully responsible for all claims, citations, proofs, and interpretations. The Lean file was compiled with Lean~4.37.1 on 26 December 2026 (exit code 0). Code, Lean~4 formalizations, and simulation scripts are licensed under the MIT License; paper text and figures are licensed under Creative Commons Attribution~4.0 International (CC~BY~4.0).
+
+\medskip\noindent In the revision of 26 December 2026, Claude (Anthropic) was used to check the bibliographic records against Crossref, to compile the Lean file (Lean 4.37.1, exit code 0), and to draft the added source notes and limitations.
 
 \bibliographystyle{plainnat}
 \bibliography{references}

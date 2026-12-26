@@ -13,7 +13,7 @@ Target venues: **arXiv** (`econ.GN` / `cs.GT` / `physics.space-ph`), **SSRN**, *
 ## 2. Code, Formalization, & Figures
 - [x] `simulations/verify_model.py` runs cleanly and passes all 8 `pytest` assertions.
 - [x] All 3 figures reproducible under `simulations/figures/` (binary PNGs excluded from git via `.gitignore`).
-- [ ] Run local Lean 4 check: `lake env lean Formalization/ExtraterrestrialCadastre.lean` (pending Lean 4 installation outside authoring VM).
+- [x] Lean 4 check: `lean Formalization/ExtraterrestrialCadastre.lean`, compiled with Lean 4.37.1 on 26 December 2026 (exit code 0, no `sorry`, no added axiom).
 - [x] Dual licensing documented in `LICENSE` (MIT for code/Lean, CC BY 4.0 for paper text).
 
 ## 3. Packaging for arXiv / Overleaf

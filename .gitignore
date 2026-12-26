@@ -24,9 +24,6 @@ paper/paper.pdf
 .lake/
 build/
 
-# Generated binary figures (reproducible via simulations/verify_model.py)
-simulations/figures/*.png
-simulations/figures/*.pdf
 
 # OS / Editor
 .DS_Store

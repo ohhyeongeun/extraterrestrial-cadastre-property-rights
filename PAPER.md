@@ -86,7 +86,7 @@ Overvaluation ($v_{\mathrm{priv}} < \tau p_{\mathrm{self}}$) generates negative 
 11. `nashPayoffs_feasible`
 12. `harberger_overvaluation_discouraged`
 
-*Note:* `lean`/`lake` is not installed in the authoring VM; run `lake env lean Formalization/ExtraterrestrialCadastre.lean` locally with Lean 4.x to verify kernel compilation.
+*Note:* the file was compiled with Lean 4.37.1 on 26 December 2026 (exit code 0, no `sorry`, no added axiom).
 
 ---
 
@@ -112,6 +112,15 @@ pdflatex paper.tex
 Full verified citations (26 entries) are maintained in [`paper/references.bib`](paper/references.bib).
 
 
+## Limitations
+
+- The result that bounded leases outperform perpetual claims follows from the assumption that leases dissipate less rent ($d_{\mathrm{lease}} < d_{\mathrm{perm}}$). The model shows when that saving covers the cost of administration; it does not show that the saving exists.
+- The bargaining weights, outside options, dissipation rates and congestion parameter ($k=0.16$) are illustrative. No operator data were used to estimate them.
+- The 4D LADM extension is a schema on paper. It has not been implemented in a spatial database or tested with lunar or orbital data.
+- The reading of treaties and national statutes is an academic comparison and not a legal opinion.
+
 ## AI-Assistance Disclosure
 
-Portions of literature verification, drafting, LaTeX formatting, Lean 4 encoding, and Python verification scripts received AI research assistance; the human author remains fully responsible for all claims, citations, proofs, and interpretations. Note that local Lean 4 (`lake`) compilation is pending verification outside the authoring environment.
+Portions of literature verification, drafting, LaTeX formatting, Lean 4 encoding, and Python verification scripts received AI research assistance; the human author remains fully responsible for all claims, citations, proofs, and interpretations. The Lean file was compiled with Lean 4.37.1 on 26 December 2026 (exit code 0).
+
+In the revision of 26 December 2026, Claude (Anthropic) was used to check the bibliographic records against Crossref, to compile the Lean file (Lean 4.37.1, exit code 0), and to draft the added source notes and limitations.
