@@ -1,6 +1,6 @@
 # Extraterrestrial Cadastral Science and Property-Rights Governance: A 4D LADM Extension, Game-Theoretic Bargaining Model, and Lean 4 Formalization
 
-**Author:** Hyeon-Geun Oh (오현근), Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea  
+**Author:** Hyeon-Geun Oh (오현근), Department of Land Management, College of Humanities and Social Sciences, Cheongju University, Cheongju, Republic of Korea  
 **ORCID:** [https://orcid.org/0009-0007-6327-2520](https://orcid.org/0009-0007-6327-2520)  
 **Date:** December 2026 (Working Paper v1.0)  
 **Companion Repository:** [`ohhyeongeun/post-labor-asi-political-economy`](https://github.com/ohhyeongeun/post-labor-asi-political-economy)
