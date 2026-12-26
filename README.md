@@ -47,7 +47,7 @@ extraterrestrial-cadastre-property-rights/
 
 - **Python & pytest (`simulations/verify_model.py`):** 7/7 assertions passing; generates 3 publication-style figures locally under `simulations/figures/`. *(Binary PNG/PDF outputs are `.gitignore`d and reproducible via the script below.)*
 - **LaTeX (`paper/paper.tex`):** Compiles cleanly with `pdflatex` + `bibtex` (25 verified citations).
-- **Lean 4 (`Formalization/ExtraterrestrialCadastre.lean`):** Self-contained Lean 4 core syntax (zero Mathlib dependency). Note: `lean` / `lake` is **not installed** in the authoring VM, so local kernel compilation has not yet been executed here. Run `lake env lean Formalization/ExtraterrestrialCadastre.lean` locally with Lean 4.x to verify.
+- **Lean 4 (`Formalization/ExtraterrestrialCadastre.lean`):** Self-contained Lean 4 core syntax (zero Mathlib dependency). Compiled with Lean 4.37.1 on 26 December 2026 (exit code 0). To repeat: `lean Formalization/ExtraterrestrialCadastre.lean`.
 
 ---
 
@@ -115,4 +115,4 @@ See [`LICENSE`](LICENSE) for details.
 
 ## AI-Assistance Disclosure
 
-Portions of literature verification, drafting, LaTeX formatting, Lean 4 encoding, and Python verification scripts received AI research assistance; the human author remains fully responsible for all claims, citations, proofs, and interpretations. Note that local Lean 4 (`lake`) compilation is pending verification outside the authoring environment.
+Portions of literature verification, drafting, LaTeX formatting, Lean 4 encoding, and Python verification scripts received AI research assistance; the human author remains fully responsible for all claims, citations, proofs, and interpretations. The Lean file was compiled with Lean 4.37.1 on 26 December 2026 (exit code 0).
