@@ -40,6 +40,16 @@ class ReferenceFrame(Enum):
     EARTH_GEO = "Earth GEO Orbital Slot"
 
 
+# Physical region that each frame describes. Lunar ME and PA describe the same body.
+SPATIAL_DOMAIN = {
+    ReferenceFrame.LUNAR_ME: "moon",
+    ReferenceFrame.LUNAR_PA: "moon",
+    ReferenceFrame.MARS_IAU2015: "mars",
+    ReferenceFrame.EARTH_LEO: "earth_leo",
+    ReferenceFrame.EARTH_GEO: "earth_geo",
+}
+
+
 @dataclass(frozen=True)
 class Box3D:
     frame: ReferenceFrame
@@ -82,21 +92,34 @@ def temporal_disjoint(i: TimeInterval, j: TimeInterval) -> bool:
     return i.t_end <= j.t_start or j.t_end <= i.t_start
 
 
+def different_domains(a: Box3D, b: Box3D) -> bool:
+    return SPATIAL_DOMAIN[a.frame] != SPATIAL_DOMAIN[b.frame]
+
+
 def spatially_separated(a: Box3D, b: Box3D) -> bool:
-    return (
-        a.frame != b.frame
-        or disjoint_1d(a.x_min, a.x_max, b.x_min, b.x_max)
-        or disjoint_1d(a.y_min, a.y_max, b.y_min, b.y_max)
-        or disjoint_1d(a.z_min, a.z_max, b.z_min, b.z_max)
+    """True only when separation is certified.
+
+    Boxes on the same body in different frames (lunar ME vs PA) are never certified:
+    their coordinates must first be transformed to a common frame.
+    """
+    return different_domains(a, b) or (
+        a.frame == b.frame
+        and (
+            disjoint_1d(a.x_min, a.x_max, b.x_min, b.x_max)
+            or disjoint_1d(a.y_min, a.y_max, b.y_min, b.y_max)
+            or disjoint_1d(a.z_min, a.z_max, b.z_min, b.z_max)
+        )
     )
 
 
 def safety_separated(delta: float, a: Box3D, b: Box3D) -> bool:
-    return (
-        a.frame != b.frame
-        or (a.x_max + delta <= b.x_min or b.x_max + delta <= a.x_min)
-        or (a.y_max + delta <= b.y_min or b.y_max + delta <= a.y_min)
-        or (a.z_max + delta <= b.z_min or b.z_max + delta <= a.z_min)
+    return different_domains(a, b) or (
+        a.frame == b.frame
+        and (
+            (a.x_max + delta <= b.x_min or b.x_max + delta <= a.x_min)
+            or (a.y_max + delta <= b.y_min or b.y_max + delta <= a.y_min)
+            or (a.z_max + delta <= b.z_min or b.z_max + delta <= a.z_min)
+        )
     )
 
 
@@ -215,6 +238,18 @@ def test_cross_frame_separation() -> None:
     mars = Box3D(ReferenceFrame.MARS_IAU2015, 0, 100, 0, 100, 0, 10)
     assert spatially_separated(lunar, mars)
     assert safety_separated(1e6, lunar, mars)
+
+
+def test_same_body_different_frames_not_certified_separate() -> None:
+    """The same coordinates in lunar ME and PA are the same ground to within ~1 km."""
+    me = Box3D(ReferenceFrame.LUNAR_ME, 0, 5000, 0, 5000, -50, 10)
+    pa = Box3D(ReferenceFrame.LUNAR_PA, 0, 5000, 0, 5000, -50, 10)
+    pa_shifted = Box3D(ReferenceFrame.LUNAR_PA, 5100, 10100, 0, 5000, -50, 10)
+    for other in (pa, pa_shifted):
+        assert not spatially_separated(me, other)
+        assert not safety_separated(0.0, me, other)
+    period = TimeInterval(0, 10)
+    assert not leases_compatible(UsufructLease(1, 1, me, period), UsufructLease(2, 2, pa, period))
 
 
 def test_sequential_lease_renewal_compatible() -> None:
@@ -388,6 +423,7 @@ def main() -> None:
     tests = [
         test_safety_separation_implies_spatial_separation,
         test_cross_frame_separation,
+        test_same_body_different_frames_not_certified_separate,
         test_sequential_lease_renewal_compatible,
         test_nash_bargaining_bounds_and_efficiency,
         test_bounded_lease_dominates_perpetual_above_threshold,
