@@ -1,0 +1,214 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\xeCJKsetup{AutoFakeSlant=true}
+\usepackage{graphicx,booktabs,array,tabularx,xcolor,enumitem}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\usepackage[round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!55!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{xurl}
+\linespread{1.2}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{2em}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\tablename}{表}
+\renewcommand{\figurename}{图}
+\renewcommand{\refname}{参考文献}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\usepackage{float,multirow}
+\xeCJKsetup{CJKspace=false}
+
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{地外地籍学与产权治理：\\4D LADM扩展、博弈论谈判模型与Lean~4形式化}
+\author{吴贤根（Hyeon-Geun Oh）\\ 清州大学地籍学科，韩国清州\\ \small ORCID: \href{https://orcid.org/0009-0007-6327-2520}{0009-0007-6327-2520}}
+\date{2026年12月（工作论文 v1.0）——\citet{oh2026postlabor}的姊妹篇\\[2pt] \small 中文译本；内容如有出入，以英文版为准}
+\begin{document}
+\maketitle
+\begin{abstract}
+月球极区探测、自主机器人采矿与低地球轨道（LEO）巨型星座的快速扩张，暴露出国际空间治理中的一个结构性矛盾：1967年《外层空间条约》禁止以主权要求将外空据为国家所有，而新出现的国内立法与双边文书却在没有标准化多维地籍登记的情况下，造成了\emph{事实上}（de facto）的排他作业区与资源开采权。本工作论文延续姊妹篇对高度自动化下资源谈判与产权持续性的政治经济学分析 \citep{oh2026postlabor}，为\emph{地外地籍学}建立技术、法律与经济相结合的架构。第一，提出ISO~19152土地管理领域模型（LADM第二版）的四维扩展，纳入行星与轨道参考框架（月球平地球系、月球主轴系、火星IAU~2015、LEO壳层与GEO轨位）、地下月壤宗地拓扑，以及适用于旋转框架与临时安全区的时间有效区间。第二，分析《外层空间条约》、《月球协定》、《阿尔忒弥斯协定》、美国《商业航天发射竞争力法》（CSLCA）、卢森堡《空间资源法》与海牙构成要素中\emph{法律上}（de jure）与\emph{事实上}的张力。第三，建立早期自主AI机器人定居者与后来政治体之间的非对称Nash谈判与Tullock优先权竞赛模型，在拥挤外部性上升的条件下比较开放获取公地、永久\emph{事实}主张、有期限用益租约与Harberger税用益权。第四，将核心拓扑分离不变量、租约时间不重叠证明、福利阈值与谈判界限写入Lean~4（\texttt{Formalization/\allowbreak{}Extraterrestrial\allowbreak{}Cadastre.\allowbreak{}lean}），并以Python和\texttt{pytest}作数值验证。
+\end{abstract}
+
+\noindent\textbf{关键词：}地外地籍；ISO~19152 LADM；《外层空间条约》；《阿尔忒弥斯协定》；安全区；Harberger税；非对称Nash谈判；租金耗散；Lean~4形式化
+
+\section{引言}
+
+地球上的地籍学建立在三项假设之上，而它们在地球之外均不成立：单一统一的大地基准、静态的二维地表界线，以及永久的主权裁断。在地月空间、月球、火星与轨道壳层中，空间权利本质上是四维的（$3\text{D} + t$），系于非惯性或旋转的行星参考框架 \citep{archinal2018,archinal2019corr}，并依1967年《外层空间条约》（OST）第二条在法律上与领土主权相分离 \citep{ost1967}。
+
+与此同时，经济稀缺正急剧集中于狭小的物理位置。在月球南极附近，只有少数隆起的坑缘（如Shackleton坑缘）能获得近乎连续的日照，并毗邻蕴藏水冰的永久阴影区（PSR） \citep{mazarico2011}。在地球轨道上，需求旺盛的LEO壳层与地球静止轨道位面临日益上升的碰撞风险与拥挤外部性，类似于公地悲剧 \citep{hardin1968,rao2020}。
+
+本文连接地籍工程、国际空间法与形式政治经济学，是对\citet{oh2026postlabor}的直接延伸；后者研究非对称谈判力、产权的持续与侵蚀以及资本过时如何支配早期自主资本所有者与后来者之间的分配。在地球之外，自主AI机器人着陆器与原位资源利用（ISRU）设备正是早期资本密集型进入者的原型：它们可以在后来的国家或人类定居点到达之前数年，占据受照坑缘并开采挥发物。若没有带期限的地外地籍，早期安全区就会固化为永久的\emph{事实}圈占，引发浪费性的优先权竞赛 \citep{tullock1967,barzel1989}与持久的分配锁定。
+
+本文的贡献有四：
+\begin{enumerate}
+    \item 提出扩展ISO~19152（LADM） \citep{iso19152_2012,iso19152_1_2024,iso19152_3_2024,lemmen2015}的形式化4D地外地籍模式，涵盖行星表面、地下月壤与轨道位领域。
+    \item 进行法律与经济的比较综合，协调第二条的不得据为己有原则与第六条的持续监督、国内开采立法 \citep{cslca2015,luxembourg2017}以及临时安全区 \citep{artemis2020,hague2019}。
+    \item 建立博弈论模型，在非对称Nash谈判 \citep{nash1950,binmore1986}下比较开放获取、永久\emph{事实}主张、有期限用益租约与Harberger税用益权 \citep{harberger1965,posner2018}。
+    \item 给出可由机器检验的Lean~4结构引理，并配以可重复的Python验证与绘图程序（\texttt{simulations/\allowbreak{}verify\_\allowbreak{}model.\allowbreak{}py}）。
+\end{enumerate}
+
+\section{4D行星与轨道地籍架构}
+
+\subsection{将ISO~19152（LADM第二版）扩展至地球之外}
+
+土地管理领域模型（ISO~19152:2012）将法律关系分为\emph{权利、限制与责任}（RRR）三类，并与\emph{当事人}和\emph{空间单元}相联系 \citep{iso19152_2012,lemmen2015}。第二版（ISO~19152-1:2024及第3部分“海洋地理管制”ISO~19152-3:2024）表明，LADM核心可以模块化地扩展到陆地宗地以外的领域，而不必把法律地位归结为绝对的完全所有权 \citep{iso19152_1_2024,iso19152_3_2024}。
+
+本文定义地外专用标准\emph{LADM-ET}，以有期限的\emph{用益开采权}、\emph{避免冲突的限制}（安全区分离缓冲）与\emph{环境/碎片责任}（寿命末期钝化与场地修复）取代完全所有权。
+
+\subsection{参考框架、地下拓扑与时间有效性}
+
+太阳系各天体的坐标，是在IAU制图坐标与自转要素工作组所推荐的不同旋转或惯性系统中定义的 \citep{archinal2018,archinal2019corr}，因此LADM-ET中的每个空间单元都必须带有明确的参考框架标签：
+\begin{equation}
+    P = \bigl(f,\; [x_{\min}, x_{\max}] \times [y_{\min}, y_{\max}] \times [z_{\min}, z_{\max}],\; [t_{\mathrm{start}}, t_{\mathrm{end}})\bigr),
+\end{equation}
+其中$f \in \{\text{Lunar-ME}, \text{Lunar-PA}, \text{Mars-IAU2015}, \text{Earth-LEO}, \text{Earth-GEO}\}$。纳入$z$既可表示月球PSR之下的垂直月壤开挖体积（$z_{\min} < 0$），也可表示地球或月球上空的轨道高度壳层（$z_{\min} > 0$）。采用半开时间区间$[t_{\mathrm{start}}, t_{\mathrm{end}})$，可保证租约到期时顺利依次交接，而不会产生瞬时的边界冲突。
+
+仅有框架标签并不能证明相互分离。Lunar-ME与Lunar-PA描述的是同一天体，同一表面点的两组坐标相差约860\,m \citep{fienga2024}，与着陆场或安全区的尺度相当。因此，只有当两个空间单元位于不同物理域（月球、火星、LEO带、GEO带），或处于同一框架且至少沿一个轴不相交时，LADM-ET才认证二者相互分离。同一天体上采用不同框架的两个单元，在都转换到共同框架之前，报告为“未决”，并按潜在冲突处理。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.86\textwidth]{../simulations/figures/fig1_lunar_south_pole_zones.png}
+    \caption{月球平地球（ME）系中的月球南极地籍拓扑示意图，显示永久阴影区（PSR）、高日照坑缘脊、两个3D用益宗地及其互不重叠的安全区缓冲（$\Delta \geq \delta$）。资料来源：作者示意图，未按比例绘制。}
+    \label{fig:lunar-zones}
+\end{figure}
+
+\section{法律与经济的张力：法律上的无主权与事实上的排他}
+
+国际空间法一方面正式禁止领土主权，另一方面又面临作业排他的实际需要，由此形成制度缺口 \citep{demsetz1967,coase1960,ostrom1990}。表~\ref{tab:legal-comparison}概述了规范地外资源权利的主要文书。
+
+\begin{table}[htbp]
+\centering
+\caption{主要空间法文书关于据为己有与作业权的比较。资料来源：作者据本节所引文书整理。}
+\label{tab:legal-comparison}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}p{1cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+文书 & 年份 & 对资源开采的立场 & 地籍机制 \\
+\midrule
+《外层空间条约》 \citep{ost1967} & 1967 & 第二条禁止国家据为己有；第一条保障自由利用 & 第十一条通报；无宗地登记 \\
+《月球协定》 \citep{moonagreement1979} & 1979 & 人类共同继承财产；禁止私有财产 & 要求未来建立国际制度 \\
+美国CSLCA \citep{cslca2015} & 2015 & 公民可占有、拥有、运输、使用、出售所开采的资源 & 声明不对天体主张主权 \\
+卢森堡法 \citep{luxembourg2017} & 2017 & 在任务许可下空间资源可被取得 & 任务授权；不可转让 \\
+海牙构成要素 \citep{hague2019} & 2019 & 建议相互承认优先资源权 & 提议设立国际优先权登记 \\
+《阿尔忒弥斯协定》 \citep{artemis2020} & 2020 & 第10节确认开采符合OST & 第11节临时安全区 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+关键在于，OST第六条要求有关缔约国对非政府实体进行“批准和持续监督”，而《阿尔忒弥斯协定》第11节把\emph{安全区}界定为临时、相称的通报与协调区域，意在防止有害干扰 \citep{artemis2020}。但从经济角度看，如果安全区没有明确的到期时间、可核验的3D边界坐标与再分配机制，早期占有者就会把临时协调手段变成永久的\emph{事实}产权。
+
+\section{地外产权的博弈论模型}
+
+\subsection{自主定居者与后来者之间的非对称Nash谈判}
+
+依照\citet{oh2026postlabor}的谈判框架，设两名参与人就某一稀缺月球极区宗地或轨道位的净经济剩余$W > 0$进行谈判：
+\begin{itemize}
+    \item 参与人1：拥有预置基础设施的早期自主AI机器人定居者，外部选择为$d_1 \ge 0$，谈判权重为$\alpha \in [0, 1]$。
+    \item 参与人2：较晚到达的国家或人类政治体，外部选择为$d_2 \ge 0$，谈判权重为$1 - \alpha$，其中$d_1 + d_2 \le W$。
+\end{itemize}
+在非对称Nash谈判解 \citep{nash1950,binmore1986}下，收益为：
+\begin{equation}
+    u_1^* = d_1 + \alpha (W - d_1 - d_2), \qquad u_2^* = d_2 + (1 - \alpha)(W - d_1 - d_2).
+\end{equation}
+由于自主基础设施降低了边际部署成本，并使先行者即使得不到多边承认也能更可信地继续运行，$d_1$会随时间相对于$d_2$上升；若无制度规则加以限制，就会造成不断累积的先行者分配偏斜。
+
+\subsection{优先权竞赛与福利阈值}
+
+当$n \ge 1$个相互竞争的经营者为争夺总价值为$V$的宗地的永久\emph{事实}控制权而竞赛时，寻租支出会耗散总剩余的一部分$D(n, r) = \min\bigl(1,\, r(n-1)/n\bigr)$ \citep{tullock1967,barzel1989}。将永久主张制度（耗散率$d_{\mathrm{perm}}/S$）与有期限租约的LADM-ET制度（较低的剩余耗散$d_{\mathrm{lease}}/S$加登记管理成本$C_{\mathrm{adm}}$）相比较，净福利为：
+\begin{align}
+    W_{\mathrm{perm}} &= V (S - d_{\mathrm{perm}}), \\
+    W_{\mathrm{lease}} &= V (S - d_{\mathrm{lease}}) - C_{\mathrm{adm}} S.
+\end{align}
+因此，只要节省的租金耗散超过地籍管理成本，有期限用益租约就严格优于永久主张：
+\begin{equation}
+    C_{\mathrm{adm}} S < V (d_{\mathrm{perm}} - d_{\mathrm{lease}}).
+\end{equation}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{../simulations/figures/fig2_bargaining_dissipation.png}
+    \caption{（A）早期自主AI机器人定居者（$d_1=0.30$）与后来政治体（$d_2=0.10$）的非对称Nash谈判剩余份额，作为谈判权重$\alpha$的函数。（B）永久\emph{事实}主张与计入管理成本$C_{\mathrm{adm}}$的有期限用益租约下，Tullock优先权竞赛的租金耗散。资料来源：作者模拟。}
+    \label{fig:bargaining}
+\end{figure}
+
+\subsection{拥挤加剧下的Harberger税用益权}
+
+当早期定居者的资本已经过时而后来者拥有更高价值的用途时，会出现动态错配；这与\citet{oh2026postlabor}中的资本过时直接相关。为解决这一问题，本文在有期限租约之上增加自我评估的Harberger式用益费 \citep{harberger1965,posner2018}。每位承租人申报自评转让价格$p_{\mathrm{self}}$，并定期向多边轨道碎片治理与后来者受益基金缴纳费用$\tau p_{\mathrm{self}}$（费率$\tau > 0$），同时随时准备将剩余租期转让给愿意支付$p_{\mathrm{self}}$的任何合格经营者。
+
+仅当私人使用价值流$v_{\mathrm{priv}}$满足下式时，现有承租人保留租约才有利可图：
+\begin{equation}
+    \tau p_{\mathrm{self}} \le v_{\mathrm{priv}}.
+\end{equation}
+策略性高估（$v_{\mathrm{priv}} < \tau p_{\mathrm{self}}$）会产生负的净流量，从而抑制对月球坑缘宗地与轨道位的投机性囤积，这与\citet{rao2020}的轨道使用费逻辑相辅相成。图~\ref{fig:welfare}描绘了在拥挤参数$k = 0.16$下，随着竞争经营者数$n$增加，四种制度的标准化净社会福利。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.84\textwidth]{../simulations/figures/fig3_harberger_welfare.png}
+    \caption{拥挤外部性上升时，四种地外产权制度的标准化净社会福利（$W/V$）随竞争经营者数$n$的变化。资料来源：作者模拟。}
+    \label{fig:welfare}
+\end{figure}
+
+\section{Lean~4形式化与数值验证}
+
+\subsection{Lean~4中的核心结构定理}
+
+为确保地籍规则与经济阈值在内部一致，本文将核心模型以自足的Lean~4核心语法写入\texttt{Formalization/\allowbreak{}Extraterrestrial\allowbreak{}Cadastre.\allowbreak{}lean}（采用精确的整数与自然数算术，以避免浮点舍入的歧义）。表~\ref{tab:lean-theorems}汇总了12项已形式化的定理。
+
+\begin{table}[htbp]
+\centering
+\caption{\texttt{Extraterrestrial\allowbreak{}Cadastre.\allowbreak{}lean}中的结构引理与经济定理汇总。资料来源：作者的形式化。}
+\label{tab:lean-theorems}
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{8cm}@{}}
+\toprule
+定理 & Lean~4标识符 & 陈述 \\
+\midrule
+1 & \texttt{safety\allowbreak{}Separated\_\allowbreak{}implies\_\allowbreak{}spatially\allowbreak{}Separated} & 非负安全缓冲$\delta \ge 0$保证3D宗地严格分离。 \\
+2--4 & \texttt{*\_\allowbreak{}symm}（3条引理） & 1D不相交、3D空间分离与时间不重叠的对称性。 \\
+5 & \texttt{compatible\_\allowbreak{}not\_\allowbreak{}conflict} & 4D相容性严格排除同时发生的时空冲突。 \\
+6 & \texttt{sequential\_\allowbreak{}renewal\_\allowbreak{}compatible} & 同一3D宗地的顺序续租（$t_{\mathrm{end},1} \le t_{\mathrm{start},2}$）无冲突。 \\
+7 & \texttt{leases\allowbreak{}Compatible\_\allowbreak{}symm} & 4D租约相容关系的对称性。 \\
+8 & \texttt{bounded\_\allowbreak{}dominates\_\allowbreak{}perpetual} & 当且仅当$C_{\mathrm{adm}} S < V(d_{\mathrm{perm}} - d_{\mathrm{lease}})$时，有期限租约严格优于永久主张。 \\
+9--10 & \texttt{nashPayoff\{1,2\}\_\allowbreak{}ge\_\allowbreak{}disagreement} & 早期定居者与后来者的个体理性（$u_i \ge d_i$）。 \\
+11 & \texttt{nash\allowbreak{}Payoffs\_\allowbreak{}feasible} & 缩放整数向下取整除法下的可行性（$u_1 + u_2 \le W$）。 \\
+12 & \texttt{harberger\_\allowbreak{}overvaluation\_\allowbreak{}discouraged} & 高估（$v_{\mathrm{priv}} < \tau p_{\mathrm{self}}$）违反有利持有条件。 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{验证说明。}\texttt{Extraterrestrial\allowbreak{}Cadastre.\allowbreak{}lean}已于2026年12月26日用Lean~4.37.1编译，退出码为0。其中不含\texttt{sorry}，也没有新增公理。该检验涵盖表~\ref{tab:lean-theorems}中的12项陈述，但不说明其假设是否成立。
+
+\subsection{Python验证与模拟状态}
+
+配套脚本\texttt{simulations/\allowbreak{}verify\_\allowbreak{}model.\allowbreak{}py}对应Lean~4的定义，运行8项自动\texttt{pytest}断言，涵盖安全区分离、跨框架分离、月球ME/PA同一天体情形、顺序租约相容性、非对称Nash谈判的界限与效率、有期限租约的福利阈值、高拥挤下的制度排序，以及对Harberger高估的抑制。执行\texttt{pytest -v simulations/\allowbreak{}verify\_\allowbreak{}model.\allowbreak{}py}可通过全部8项断言，并重现图~\ref{fig:lunar-zones}--\ref{fig:welfare}。
+
+\section{局限}
+有期限租约优于永久主张这一结果，源于租约耗散较少租金的假设（$d_{\mathrm{lease}} < d_{\mathrm{perm}}$）。模型说明这一节省在何时能覆盖管理成本，但没有证明这一节省确实存在。
+
+谈判权重、外部选择、耗散率与拥挤参数（$k=0.16$）均为示例值，未使用经营者数据加以估计。
+
+4D LADM扩展目前只是纸面上的模式，尚未在空间数据库中实现，也未用月球或轨道数据测试。
+
+对条约与国内法的解读属于学术比较，不构成法律意见。
+
+\section{结论与政策含义}
+
+地外产权治理不必在无管制的开放获取悲剧与主权性的领土占有之间二选一。以IAU~2015参考框架为基准的标准化4D ISO~19152-ET地籍，可以把当代空间外交中含义模糊的“安全区”变为透明、有期限且可由机器验证的用益工具。在模型假设下，将有限租期与适度的Harberger式自评费用相结合，可以限制自主AI机器人资本的先行者锁定，减少优先权竞赛的租金耗散，并为碎片治理与后来者准入筹集专项收入。未来工作应把高分辨率月球数字高程模型（LOLA/LRO）纳入可运行的PostGIS/4D-LADM原型，并借助Mathlib实分析将Lean~4形式化扩展到轨道交会概率界限。
+
+\section*{人工智能辅助声明与许可}
+文献核实、起草、LaTeX排版、Lean~4编码与Python验证脚本的部分工作得到人工智能研究辅助；全部主张、引文、证明与解释均由人类作者负完全责任。Lean文件已于2026年12月26日用Lean~4.37.1编译（退出码0）。代码、Lean~4形式化与模拟脚本采用MIT许可；论文文字与图采用知识共享署名4.0国际许可（CC~BY~4.0）。
+
+\medskip\noindent 在2026年12月26日的修订中，使用Claude（Anthropic）对照Crossref核查文献记录，编译Lean文件（Lean 4.37.1，退出码0），起草新增的资料来源说明与局限，并准备本中文译本。
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}
