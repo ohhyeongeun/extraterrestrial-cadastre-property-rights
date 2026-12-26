@@ -16,7 +16,7 @@ Extending the companion paper on resource bargaining, property-rights persistenc
 1. **A 4D LADM-ET Extension (ISO 19152 Edition II):** Planetary and orbital reference frames (`Lunar-ME`, `Lunar-PA`, `Mars-IAU2015`, `Earth-LEO`, `Earth-GEO`), subsurface regolith parcel topology, and half-open temporal validity intervals `[t_start, t_end)`.
 2. **Legal-Economic Analysis:** Reconciling *de jure* non-sovereignty (OST Art. II, Moon Agreement) with *de facto* operational exclusivity (Artemis Accords Sec. 11 safety zones, US CSLCA 2015, Luxembourg Space Resources Act 2017, Hague Building Blocks 2019).
 3. **Game-Theoretic Model:** Asymmetric Nash bargaining between early autonomous AI-robotic settlers and latecomer polities; Tullock priority-claim racing and rent dissipation; welfare comparison of open-access commons, perpetual *de facto* claims, bounded usufruct leases, and Harberger-taxed usufruct rights.
-4. **Formalization & Verification:** 12 structural and economic theorems encoded in `Formalization/ExtraterrestrialCadastre.lean` (Lean 4 core syntax) and 7 passing `pytest` assertions plus 3 reproducible figures in `simulations/verify_model.py`.
+4. **Formalization & Verification:** 12 structural and economic theorems encoded in `Formalization/ExtraterrestrialCadastre.lean` (Lean 4 core syntax) and 8 passing `pytest` assertions plus 3 reproducible figures in `simulations/verify_model.py`.
 
 ---
 
@@ -30,6 +30,8 @@ where $f \in \{\text{Lunar-ME}, \text{Lunar-PA}, \text{Mars-IAU2015}, \text{Eart
 - **Right:** Time-bounded usufruct extraction / orbital occupancy.
 - **Restriction:** Safety-zone buffer separation ($\delta \ge 0$) preventing harmful interference.
 - **Responsibility:** Site remediation, telemetry notification (OST Art. XI), and orbital passivation.
+
+**Separation rule.** Lunar-ME and Lunar-PA describe the same body, with coordinates of one surface point differing by roughly 860 m (Fienga, Rambaux & Sośnica, 2024). Two spatial units are certified as separate only if they lie in different physical domains, or share one frame and are disjoint along an axis. Units on the same body in different frames are treated as a potential conflict until transformed to a common frame.
 
 ---
 
@@ -107,7 +109,7 @@ pdflatex paper.tex
 pdflatex paper.tex
 ```
 
-Full verified citations (25 entries) are maintained in [`paper/references.bib`](paper/references.bib).
+Full verified citations (26 entries) are maintained in [`paper/references.bib`](paper/references.bib).
 
 
 ## Limitations
